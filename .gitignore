@@ -1,0 +1,15 @@
+settings.json
+settings.local.json
+.credentials.json
+claude_desktop_config.json
+.last-cleanup
+projects/C--Users-Alejo--claude/*.jsonl
+projects/C--Users-Alejo--claude/*/tool-results/
+cache/
+sessions/
+telemetry/
+shell-snapshots/
+session-env/
+downloads/
+backups/
+mcp-needs-auth-cache.json
