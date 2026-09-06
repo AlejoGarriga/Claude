@@ -19,3 +19,10 @@ Material existente reutilizado: 6.450 € de reposición evitados (cremallera, s
 - Superficie 41 m² estimada desde la retícula de falso techo — pendiente de medición.
 - El código de retail de TMS se deriva de su posicionamiento (Zermatt, fundadores de Peak Performance, tienda de fábrica en Åre); la web de la marca está bloqueada por la política de red de la sesión. Validar tono de madera y tipografía del corpóreo contra su manual de retail antes de encargar material.
 - Margen bruto del 30 % en la tabla de retorno: supuesto de trabajo, no dato de Snow Factory.
+
+## Vistas del escenario B
+
+- `showroom-tms-render.html` — vistas a escala, antes/después, alzados acotados y ficha de montaje (publicado como artifact).
+- `render.py` — genera las tres perspectivas y los dos alzados por proyección geométrica de la sala (7,5 × 5,5 × 2,7 m). Ejecutar: `python3 render.py`.
+
+Cotas de montaje: barra +1,60 · baldas Z2 +1,00 / +1,48 / +1,96 · baldas Z3 +0,56 / +0,90 · densidad 14 prendas/ml (≈130 expuestas) · lama de roble 20 × 40 mm con junta de 6 mm · zócalo 8 cm.

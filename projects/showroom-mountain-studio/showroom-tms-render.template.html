@@ -1,0 +1,234 @@
+<title>El showroom en roble</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --nieve:#F2F0EB;
+    --papel:#FBFAF8;
+    --granito:#17191B;
+    --piedra:#6D706B;
+    --linea:#D8D4CA;
+    --linea-fuerte:#B2ADA0;
+    --roble:#A9762F;
+    --roble-tinte:#EBDCC2;
+    --glaciar:#3A5768;
+    --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --texto:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+    --dato:'IBM Plex Mono','SFMono-Regular',Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --nieve:#131517;
+      --papel:#1B1E20;
+      --granito:#EBE7E0;
+      --piedra:#96968E;
+      --linea:#2C3033;
+      --linea-fuerte:#474C4F;
+      --roble:#D2A464;
+      --roble-tinte:#3A3026;
+      --glaciar:#8AB0C4;
+    }
+  }
+  :root[data-theme="dark"]{
+    --nieve:#131517;
+    --papel:#1B1E20;
+    --granito:#EBE7E0;
+    --piedra:#96968E;
+    --linea:#2C3033;
+    --linea-fuerte:#474C4F;
+    --roble:#D2A464;
+    --roble-tinte:#3A3026;
+    --glaciar:#8AB0C4;
+  }
+
+  body{background:var(--nieve);color:var(--granito);font-family:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .hoja{max-width:1140px;margin:0 auto;padding:0 24px 96px;}
+
+  h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.08;}
+  h1{font-size:clamp(36px,5.6vw,62px);letter-spacing:-.025em;}
+  h2{font-size:clamp(23px,2.8vw,30px);letter-spacing:-.015em;}
+  h3{font-size:16px;letter-spacing:.01em;}
+  p{margin:0;max-width:66ch;}
+  .plomo{color:var(--piedra);}
+  .codigo{font-family:var(--dato);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--piedra);}
+
+  header{padding:70px 0 0;border-bottom:1px solid var(--linea);}
+  .marca{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:38px;}
+  .marca .barra{width:36px;height:2px;background:var(--roble);}
+  .tesis{margin:24px 0 42px;font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:62ch;color:var(--piedra);}
+  .tesis b{color:var(--granito);font-weight:500;}
+  .tira{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));border-top:1px solid var(--linea);}
+  .tira div{padding:18px 20px 22px 0;border-right:1px solid var(--linea);}
+  .tira div:last-child{border-right:0;}
+  .tira dt{margin-bottom:6px;}
+  .tira dd{margin:0;font-family:var(--dato);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .tira dd small{font-size:12px;color:var(--piedra);font-weight:400;letter-spacing:0;}
+
+  section{padding-top:62px;}
+  .rotulo{display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--granito);padding-top:14px;margin-bottom:26px;}
+  .rotulo .n{font-family:var(--dato);font-size:12px;font-weight:600;color:var(--roble);letter-spacing:.1em;padding-top:4px;}
+  .intro{margin-bottom:28px;}
+
+  figure{margin:0;}
+  .lienzo{background:var(--papel);border:1px solid var(--linea);}
+  .lienzo svg,.lienzo img{display:block;width:100%;height:auto;}
+  figcaption{padding-top:11px;font-size:13.5px;color:var(--piedra);line-height:1.45;}
+  figcaption b{display:block;color:var(--granito);font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+  .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:24px;margin-bottom:38px;}
+  .etq{display:inline-block;font-family:var(--dato);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border:1px solid currentColor;margin-bottom:10px;}
+  .etq.antes{color:var(--piedra);}
+  .etq.despues{color:var(--roble);}
+  .par .lienzo{aspect-ratio:1200/740;overflow:hidden;}
+  .par img{filter:saturate(.88);height:100%;object-fit:cover;object-position:center 42%;}
+
+  .alzados{display:grid;gap:34px;}
+  .apunte{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:8px;}
+  .apunte div{border-top:1px solid var(--linea);padding-top:14px;}
+  .apunte h3{margin-bottom:6px;}
+  .apunte p{font-size:14px;color:var(--piedra);}
+
+  .marco{overflow-x:auto;}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;}
+  th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--linea);vertical-align:top;}
+  thead th{font-family:var(--dato);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--piedra);border-bottom:1px solid var(--linea-fuerte);}
+  td.d{font-family:var(--dato);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  .fuera{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:0;border-top:1px solid var(--linea);}
+  .fuera div{padding:18px 22px 22px 0;border-bottom:1px solid var(--linea);}
+  .fuera .codigo{color:var(--roble);}
+  .fuera p{font-size:14px;color:var(--piedra);margin-top:7px;}
+
+  .nota{border-left:2px solid var(--roble);padding:4px 0 4px 22px;margin-top:26px;}
+  .nota p{font-size:14px;color:var(--piedra);}
+  .nota p + p{margin-top:10px;}
+  footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--linea);font-family:var(--dato);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--piedra);display:flex;flex-wrap:wrap;gap:8px 26px;}
+  a{color:var(--glaciar);}
+  a:focus-visible{outline:2px solid var(--roble);outline-offset:3px;}
+</style>
+
+<div class="hoja">
+
+<header>
+  <div class="marca">
+    <span class="codigo">Snow Factory · Showroom Esplugues</span>
+    <span class="barra"></span>
+    <span class="codigo">Escenario B · concepto completo</span>
+  </div>
+  <h1>El showroom<br>en roble</h1>
+  <p class="tesis">Así queda la sala con el escenario intermedio: <b>caja blanca, un solo muro vestido en lama de roble, acero negro y luz cálida dirigida</b>. Todo lo dibujado está dentro de los 12.170 € — nada de lo que se ve aquí pertenece al escenario integral.</p>
+  <dl class="tira">
+    <div><dt class="codigo">Inversión</dt><dd>12.170 €</dd></div>
+    <div><dt class="codigo">Plazo</dt><dd>14 <small>días</small></dd></div>
+    <div><dt class="codigo">Roble</dt><dd>12 m²</dd></div>
+    <div><dt class="codigo">Colección expuesta</dt><dd>≈130 <small>prendas</small></dd></div>
+    <div><dt class="codigo">Luz</dt><dd>3000 K <small>IRC ≥ 90</small></dd></div>
+  </dl>
+</header>
+
+<section id="general">
+  <div class="rotulo"><span class="n">01</span><h2>Vista general desde el acceso</h2></div>
+  <p class="intro plomo">Lo que ve el buyer al entrar: el muro de ventanas al fondo con el corpóreo de 140 cm, el muro de colección en roble a la derecha, la mesa de presentación en el centro y la silla de telesilla como única pieza de relato, contra el muro del mural.</p>
+  <figure>
+    <div class="lienzo">__VISTA_A__</div>
+    <figcaption><b>Z1 → Z3 · eje de entrada</b>Simulación geométrica a escala sobre la planta estimada de 7,5 × 5,5 m. Colores de material orientativos.</figcaption>
+  </figure>
+</section>
+
+<section id="pares">
+  <div class="rotulo"><span class="n">02</span><h2>Antes y después, muro a muro</h2></div>
+  <p class="intro plomo">Las fotos son el estado real; los dibujos son la misma sala terminada, desde un punto de vista equivalente pero no idéntico — la cámara del dibujo está donde se pondría un buyer, no donde se hizo la foto.</p>
+
+  <div class="par">
+    <figure>
+      <span class="etq antes">Antes</span>
+      <div class="lienzo"><img src="__FOTO1__" alt="Muro de fondo actual con vinilo de troncos, cenefa de chalet y expositores cromados"></div>
+      <figcaption><b>Muro de colección · hoy</b>Vinilo de troncos, cenefa troquelada, rejilla cromada y atrezo de refugio sobre una cremallera negra en buen estado.</figcaption>
+    </figure>
+    <figure>
+      <span class="etq despues">Después</span>
+      <div class="lienzo">__VISTA_B__</div>
+      <figcaption><b>Z2 · lama de roble sobre la cremallera existente</b>Misma estructura, lacada en negro mate: barra a +1,60 con 31 prendas, tres baldas de roble y el rótulo en el paño alto.</figcaption>
+    </figure>
+  </div>
+
+  <div class="par">
+    <figure>
+      <span class="etq antes">Antes</span>
+      <div class="lienzo"><img src="__FOTO2__" alt="Muro de ventanas actual con baldas metálicas sueltas sobre vinilo de troncos"></div>
+      <figcaption><b>Muro de ventanas · hoy</b>La mejor luz natural de la sala, desaprovechada bajo baldas metálicas sin ritmo.</figcaption>
+    </figure>
+    <figure>
+      <span class="etq despues">Después</span>
+      <div class="lienzo">__VISTA_C__</div>
+      <figcaption><b>Z3 · pared blanca, baldas de roble y corpóreo</b>Dos baldas continuas bajo el antepecho, estor crudo existente y el rótulo de 140 cm en el paño ciego.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="alzados">
+  <div class="rotulo"><span class="n">03</span><h2>Alzados acotados</h2></div>
+  <p class="intro plomo">Las cotas de montaje que van al carpintero y al instalador. Cualquier medición en obra que cambie el ancho de muro mueve el número de módulos, no las alturas.</p>
+  <div class="alzados">
+    <figure>
+      <div class="lienzo" style="padding:12px">__ALZADO_Z2__</div>
+      <figcaption><b>Alzado Z2 · muro de colección</b>Seis montantes de cremallera a 1,10 m, lama vertical de roble de 20 × 40 mm con junta de 6 mm, zócalo negro de 8 cm.</figcaption>
+    </figure>
+    <figure>
+      <div class="lienzo" style="padding:12px">__ALZADO_Z3__</div>
+      <figcaption><b>Alzado Z3 · muro de ventanas</b>Baldas continuas de 3,52 m bajo antepecho; el paño ciego derecho queda libre para el corpóreo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="montaje">
+  <div class="rotulo"><span class="n">04</span><h2>Ficha de montaje</h2></div>
+  <div class="marco">
+    <table>
+      <thead><tr><th>Elemento</th><th>Cota o especificación</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>Barra de colgar</td><td class="d">+1,60 m</td><td>Acero negro RAL 9005 mate, 1,2 m por tramo</td></tr>
+        <tr><td>Baldas Z2</td><td class="d">+1,00 / +1,48 / +1,96 m</td><td>Roble macizo 20 mm, canto visto</td></tr>
+        <tr><td>Baldas Z3</td><td class="d">+0,56 / +0,90 m</td><td>Bajo antepecho, tramo continuo de 3,52 m</td></tr>
+        <tr><td>Densidad de colgado</td><td class="d">14 prendas/ml</td><td>31 prendas en la barra de 2,20 m</td></tr>
+        <tr><td>Capacidad total expuesta</td><td class="d">≈ 130 prendas</td><td>Techo de exposición: por encima, la sala pierde el aire</td></tr>
+        <tr><td>Módulo de cremallera</td><td class="d">1,10 m</td><td>Se reutiliza el sistema montado, lacado a pistola</td></tr>
+        <tr><td>Lama de roble</td><td class="d">20 × 40 mm · junta 6 mm</td><td>12 m² en el muro Z2, barniz mate al agua</td></tr>
+        <tr><td>Corpóreo</td><td class="d">140 cm · 3 líneas</td><td>Paño ciego derecho de Z3, negro mate</td></tr>
+        <tr><td>Luz de acento</td><td class="d">800–1.200 lx · 24°</td><td>3000 K, IRC ≥ 90, sobre producto</td></tr>
+        <tr><td>Luz general</td><td class="d">250–300 lx</td><td>3000 K regulable, ratio de acento 3 : 1</td></tr>
+        <tr><td>Zócalo</td><td class="d">8 cm</td><td>Negro mate en todo el perímetro</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="rotulo"><span class="n">05</span><h2>Lo que el escenario B no incluye</h2></div>
+  <p class="intro plomo">Cinco cosas que se ven en los dibujos tal y como están hoy, porque el intermedio no las toca. Si alguna molesta, su coste está en el escenario integral.</p>
+  <div class="fuera">
+    <div><span class="codigo">Suelo</span><p>Sigue el laminado de roble claro actual. El microcemento continuo son 3.485 € del escenario C.</p></div>
+    <div><span class="codigo">Tabique</span><p>El contrachapado perforado se laca en blanco (170 €). Vestirlo con la misma lama de roble son 980 € más.</p></div>
+    <div><span class="codigo">Estores</span><p>Se mantienen los existentes: el lino crudo ya encaja con el código de marca.</p></div>
+    <div><span class="codigo">Zona de pedidos</span><p>Mesas y sillas actuales, reubicadas. Sin mostrador a medida ni banco de espera.</p></div>
+    <div><span class="codigo">Acústica</span><p>Sin tratamiento textil. Con la sala vacía de producto se nota; llena, mucho menos.</p></div>
+  </div>
+</section>
+
+<section id="nota">
+  <div class="rotulo"><span class="n">06</span><h2>Cómo leer estos dibujos</h2></div>
+  <div class="nota">
+    <p><b>Son simulaciones geométricas, no renders fotorrealistas.</b> Están proyectadas a escala sobre la planta estimada de 7,5 × 5,5 × 2,7 m, con las cotas de montaje reales. Sirven para decidir disposición, densidad y proporciones; no para juzgar el tono exacto de un material.</p>
+    <p><b>El tono de roble y la tipografía del corpóreo están por confirmar</b> contra el manual de retail de The Mountain Studio. La web de la marca sigue bloqueada por la política de red de esta sesión, así que ese contraste hay que hacerlo con material que nos pasen ellos o con fotografías de sus tiendas.</p>
+    <p><b>Pendiente de tu decisión:</b> el tabique en blanco o en roble, y si la silla de telesilla se queda como pieza narrativa (en los dibujos está).</p>
+    <p>Dossier completo con diagnóstico, presupuesto y retorno: <a href="https://claude.ai/code/artifact/90343e68-5944-457a-bb08-2d504db420f3">Del refugio al estudio</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Snow Factory, S.L.U.</span>
+  <span>Escenario B · 12.170 € sin IVA</span>
+  <span>Simulación a escala · septiembre 2026</span>
+</footer>
+
+</div>
