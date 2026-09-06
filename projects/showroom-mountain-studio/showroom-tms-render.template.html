@@ -11,7 +11,7 @@
     --linea:#D8D4CA;
     --linea-fuerte:#B2ADA0;
     --roble:#A9762F;
-    --roble-tinte:#EBDCC2;
+    --roble-tinte:#EDE0CA;
     --glaciar:#3A5768;
     --display:'Archivo','Helvetica Neue',Arial,sans-serif;
     --texto:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
@@ -83,10 +83,6 @@
   .par img{filter:saturate(.88);height:100%;object-fit:cover;object-position:center 42%;}
 
   .alzados{display:grid;gap:34px;}
-  .apunte{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:8px;}
-  .apunte div{border-top:1px solid var(--linea);padding-top:14px;}
-  .apunte h3{margin-bottom:6px;}
-  .apunte p{font-size:14px;color:var(--piedra);}
 
   .marco{overflow-x:auto;}
   table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;}
@@ -98,6 +94,18 @@
   .fuera div{padding:18px 22px 22px 0;border-bottom:1px solid var(--linea);}
   .fuera .codigo{color:var(--roble);}
   .fuera p{font-size:14px;color:var(--piedra);margin-top:7px;}
+
+  .balance{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--linea-fuerte);margin-top:26px;}
+  .balance div{padding:18px 22px 20px 0;border-bottom:1px solid var(--linea);}
+  .balance dt{font-family:var(--dato);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--piedra);}
+  .balance dd{margin:8px 0 0;font-family:var(--dato);font-size:20px;font-variant-numeric:tabular-nums;}
+  .balance dd small{display:block;font-family:var(--texto);font-size:13.5px;color:var(--piedra);margin-top:6px;line-height:1.4;letter-spacing:0;}
+
+  pre{margin:0;background:var(--papel);border:1px solid var(--linea);border-left:2px solid var(--roble);
+      padding:20px 22px;font-family:var(--dato);font-size:13px;line-height:1.65;white-space:pre-wrap;
+      overflow-x:auto;color:var(--granito);}
+  .bloque{display:grid;gap:18px;}
+  .bloque h3{margin-bottom:-6px;}
 
   .nota{border-left:2px solid var(--roble);padding:4px 0 4px 22px;margin-top:26px;}
   .nota p{font-size:14px;color:var(--piedra);}
@@ -116,22 +124,22 @@
     <span class="codigo">Escenario B · concepto completo</span>
   </div>
   <h1>El showroom<br>en roble</h1>
-  <p class="tesis">Así queda la sala con el escenario intermedio: <b>caja blanca, un solo muro vestido en lama de roble, acero negro y luz cálida dirigida</b>. Todo lo dibujado está dentro de los 12.170 € — nada de lo que se ve aquí pertenece al escenario integral.</p>
+  <p class="tesis">Así queda la sala con el escenario intermedio: <b>caja blanca, un solo muro vestido en lama de roble, acero negro y luz cálida dirigida</b>. La telesilla se queda y cambia de sitio: pasa bajo la ventana, donde funciona como banco y recibe luz natural.</p>
   <dl class="tira">
     <div><dt class="codigo">Inversión</dt><dd>12.170 €</dd></div>
     <div><dt class="codigo">Plazo</dt><dd>14 <small>días</small></dd></div>
     <div><dt class="codigo">Roble</dt><dd>12 m²</dd></div>
-    <div><dt class="codigo">Colección expuesta</dt><dd>≈130 <small>prendas</small></dd></div>
+    <div><dt class="codigo">Colección expuesta</dt><dd>≈132 <small>prendas</small></dd></div>
     <div><dt class="codigo">Luz</dt><dd>3000 K <small>IRC ≥ 90</small></dd></div>
   </dl>
 </header>
 
 <section id="general">
   <div class="rotulo"><span class="n">01</span><h2>Vista general desde el acceso</h2></div>
-  <p class="intro plomo">Lo que ve el buyer al entrar: el muro de ventanas al fondo con el corpóreo de 140 cm, el muro de colección en roble a la derecha, la mesa de presentación en el centro y la silla de telesilla como única pieza de relato, contra el muro del mural.</p>
+  <p class="intro plomo">Lo que ve el buyer al entrar: el muro de ventanas al fondo con el corpóreo de 140 cm en el paño ciego, el muro de colección en roble a la derecha, la mesa de presentación en el centro y la telesilla bajo la ventana izquierda.</p>
   <figure>
     <div class="lienzo">__VISTA_A__</div>
-    <figcaption><b>Z1 → Z3 · eje de entrada</b>Simulación geométrica a escala sobre la planta estimada de 7,5 × 5,5 m. Colores de material orientativos.</figcaption>
+    <figcaption><b>Z1 → Z3 · eje de entrada</b>Proyección geométrica a escala sobre la planta estimada de 7,5 × 5,5 × 2,7 m, con luz cálida de acento a 3000 K, sombras de contacto y reflejo del suelo laminado.</figcaption>
   </figure>
 </section>
 
@@ -148,7 +156,7 @@
     <figure>
       <span class="etq despues">Después</span>
       <div class="lienzo">__VISTA_B__</div>
-      <figcaption><b>Z2 · lama de roble sobre la cremallera existente</b>Misma estructura, lacada en negro mate: barra a +1,60 con 31 prendas, tres baldas de roble y el rótulo en el paño alto.</figcaption>
+      <figcaption><b>Z2 · lama de roble sobre la cremallera existente</b>Misma estructura, lacada en negro mate: barra a +1,60 con 31 prendas, tres baldas de roble y el rótulo en el paño alto. Los haces de 24° dibujan la lama.</figcaption>
     </figure>
   </div>
 
@@ -161,13 +169,24 @@
     <figure>
       <span class="etq despues">Después</span>
       <div class="lienzo">__VISTA_C__</div>
-      <figcaption><b>Z3 · pared blanca, baldas de roble y corpóreo</b>Dos baldas continuas bajo el antepecho, estor crudo existente y el rótulo de 140 cm en el paño ciego.</figcaption>
+      <figcaption><b>Z3 · telesilla bajo la ventana, baldas a la derecha</b>La silla ocupa el hueco izquierdo; el tramo de baldas se concentra en 1,90 m a la derecha y el paño ciego queda limpio para el corpóreo.</figcaption>
     </figure>
   </div>
 </section>
 
+<section id="telesilla">
+  <div class="rotulo"><span class="n">03</span><h2>La telesilla: se queda, pero se mueve</h2></div>
+  <p class="intro plomo">Estaba arrinconada contra el muro lateral, compitiendo con la percha de prendas. Bajo la ventana hace tres cosas a la vez: es el único objeto narrativo de la sala, es un banco real donde el buyer se sienta y queda a contraluz, que es como se fotografía bien.</p>
+  <dl class="balance">
+    <div><dt>Coste del traslado</dt><dd>0 €<small>La pieza ya está en la sala. Además ahorra el banco de espera del escenario integral, 900 €.</small></dd></div>
+    <div><dt>Lo que cuesta en exposición</dt><dd>−20 <small>prendas</small><small>El tramo de baldas bajo ventana baja de 3,52 a 1,90 m: cuatro pilas menos.</small></dd></div>
+    <div><dt>Capacidad resultante</dt><dd>≈132 <small>prendas</small><small>42 colgadas (31 en Z2 + 11 en Z3) y 18 pilas de producto doblado.</small></dd></div>
+    <div><dt>Alternativa</dt><dd>Rincón Z6<small>Junto al espejo, como banco de prueba. Funciona igual de bien pero se ve desde mucho menos sitio.</small></dd></div>
+  </dl>
+</section>
+
 <section id="alzados">
-  <div class="rotulo"><span class="n">03</span><h2>Alzados acotados</h2></div>
+  <div class="rotulo"><span class="n">04</span><h2>Alzados acotados</h2></div>
   <p class="intro plomo">Las cotas de montaje que van al carpintero y al instalador. Cualquier medición en obra que cambie el ancho de muro mueve el número de módulos, no las alturas.</p>
   <div class="alzados">
     <figure>
@@ -176,25 +195,27 @@
     </figure>
     <figure>
       <div class="lienzo" style="padding:12px">__ALZADO_Z3__</div>
-      <figcaption><b>Alzado Z3 · muro de ventanas</b>Baldas continuas de 3,52 m bajo antepecho; el paño ciego derecho queda libre para el corpóreo.</figcaption>
+      <figcaption><b>Alzado Z3 · muro de ventanas</b>Tramo de baldas de 1,90 m a la derecha del hueco; el paño izquierdo bajo ventana queda libre para la telesilla y el derecho para el corpóreo.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="montaje">
-  <div class="rotulo"><span class="n">04</span><h2>Ficha de montaje</h2></div>
+  <div class="rotulo"><span class="n">05</span><h2>Ficha de montaje</h2></div>
   <div class="marco">
     <table>
       <thead><tr><th>Elemento</th><th>Cota o especificación</th><th>Nota</th></tr></thead>
       <tbody>
-        <tr><td>Barra de colgar</td><td class="d">+1,60 m</td><td>Acero negro RAL 9005 mate, 1,2 m por tramo</td></tr>
-        <tr><td>Baldas Z2</td><td class="d">+1,00 / +1,48 / +1,96 m</td><td>Roble macizo 20 mm, canto visto</td></tr>
-        <tr><td>Baldas Z3</td><td class="d">+0,56 / +0,90 m</td><td>Bajo antepecho, tramo continuo de 3,52 m</td></tr>
-        <tr><td>Densidad de colgado</td><td class="d">14 prendas/ml</td><td>31 prendas en la barra de 2,20 m</td></tr>
-        <tr><td>Capacidad total expuesta</td><td class="d">≈ 130 prendas</td><td>Techo de exposición: por encima, la sala pierde el aire</td></tr>
+        <tr><td>Barra de colgar Z2</td><td class="d">+1,60 m · 2,20 m</td><td>Acero negro RAL 9005 mate, 31 prendas</td></tr>
+        <tr><td>Baldas Z2</td><td class="d">+1,00 / +1,48 / +1,96 m</td><td>Roble macizo 20 mm, canto visto, 2,92 m de tramo</td></tr>
+        <tr><td>Baldas Z3</td><td class="d">+0,56 / +0,90 m</td><td>Tramo de 1,90 m a la derecha del hueco</td></tr>
+        <tr><td>Barra de colgar Z3</td><td class="d">+1,60 m · 0,94 m</td><td>Paño ciego izquierdo, 11 prendas</td></tr>
+        <tr><td>Densidad de colgado</td><td class="d">14 prendas/ml</td><td>Regla de la marca: menos producto, más aire</td></tr>
+        <tr><td>Capacidad total expuesta</td><td class="d">≈ 132 prendas</td><td>42 colgadas y 18 pilas dobladas</td></tr>
         <tr><td>Módulo de cremallera</td><td class="d">1,10 m</td><td>Se reutiliza el sistema montado, lacado a pistola</td></tr>
         <tr><td>Lama de roble</td><td class="d">20 × 40 mm · junta 6 mm</td><td>12 m² en el muro Z2, barniz mate al agua</td></tr>
         <tr><td>Corpóreo</td><td class="d">140 cm · 3 líneas</td><td>Paño ciego derecho de Z3, negro mate</td></tr>
+        <tr><td>Telesilla</td><td class="d">1,35 × 0,42 m</td><td>Bajo la ventana izquierda, asiento a +0,44 m</td></tr>
         <tr><td>Luz de acento</td><td class="d">800–1.200 lx · 24°</td><td>3000 K, IRC ≥ 90, sobre producto</td></tr>
         <tr><td>Luz general</td><td class="d">250–300 lx</td><td>3000 K regulable, ratio de acento 3 : 1</td></tr>
         <tr><td>Zócalo</td><td class="d">8 cm</td><td>Negro mate en todo el perímetro</td></tr>
@@ -204,23 +225,58 @@
 </section>
 
 <section id="limites">
-  <div class="rotulo"><span class="n">05</span><h2>Lo que el escenario B no incluye</h2></div>
+  <div class="rotulo"><span class="n">06</span><h2>Lo que el escenario B no incluye</h2></div>
   <p class="intro plomo">Cinco cosas que se ven en los dibujos tal y como están hoy, porque el intermedio no las toca. Si alguna molesta, su coste está en el escenario integral.</p>
   <div class="fuera">
     <div><span class="codigo">Suelo</span><p>Sigue el laminado de roble claro actual. El microcemento continuo son 3.485 € del escenario C.</p></div>
     <div><span class="codigo">Tabique</span><p>El contrachapado perforado se laca en blanco (170 €). Vestirlo con la misma lama de roble son 980 € más.</p></div>
     <div><span class="codigo">Estores</span><p>Se mantienen los existentes: el lino crudo ya encaja con el código de marca.</p></div>
-    <div><span class="codigo">Zona de pedidos</span><p>Mesas y sillas actuales, reubicadas. Sin mostrador a medida ni banco de espera.</p></div>
+    <div><span class="codigo">Zona de pedidos</span><p>Mesas y sillas actuales, reubicadas. Sin mostrador a medida.</p></div>
     <div><span class="codigo">Acústica</span><p>Sin tratamiento textil. Con la sala vacía de producto se nota; llena, mucho menos.</p></div>
   </div>
 </section>
 
-<section id="nota">
-  <div class="rotulo"><span class="n">06</span><h2>Cómo leer estos dibujos</h2></div>
+<section id="foto">
+  <div class="rotulo"><span class="n">07</span><h2>Si quieres el render fotográfico</h2></div>
+  <p class="intro plomo">Estos dibujos son proyección geométrica, no fotografía sintética: en esta sesión no hay ningún generador de imagen conectado. El brief de abajo está escrito para pegarlo tal cual en Midjourney, Flux o Nano Banana y obtener la versión fotorrealista en un par de minutos — mantiene todas las cotas y materiales del escenario B.</p>
+  <div class="bloque">
+    <h3>Prompt · vista general</h3>
+    <pre>Interior photograph of a small premium ski and mountain apparel showroom, 40 m2,
+Scandinavian minimalism. Matte warm-white walls, one full wall clad in vertical
+natural oak slats 20x40 mm with 6 mm gaps, matte black steel slotted uprights and
+hanging rails, light grey oak laminate floor, 8 cm matte black skirting. Centre of
+the room: a 2.4 x 0.9 m oak and black steel presentation table with neatly folded
+technical knitwear in black, sand and grey. A vintage steel chairlift bench with
+slatted back sits against the window wall under a horizontal band of three windows
+with raw linen roller blinds half lowered, snowy mountains outside. Matte black
+wordmark THE MOUNTAIN STUDIO in three lines on the white pier beside the windows.
+Suspended white acoustic ceiling with black track lighting, warm 3000 K accent
+spots pooling light on the oak wall and floor, calm high-key Scandinavian editorial
+interior photography, shot on 24 mm at f/5.6, eye level 1.55 m, one-point
+perspective, no people.</pre>
+    <h3>Negativo</h3>
+    <pre>log cabin, rustic log wall, antlers, chrome fixtures, cluttered rails, dense
+merchandising, warm brown lodge interior, fisheye distortion, text overlay, people,
+oversaturated colours</pre>
+    <h3>Las otras dos vistas</h3>
+    <pre>Vista del muro de roble: sustituir la frase de cámara por
+  "three-quarter view of the oak slat wall from the left corner, 28 mm, f/5.6".
+
+Vista del muro de ventanas: sustituirla por
+  "backlit view towards the window wall with the chairlift bench in the
+   foreground, 28 mm, f/4, backlight from the windows".</pre>
+  </div>
   <div class="nota">
-    <p><b>Son simulaciones geométricas, no renders fotorrealistas.</b> Están proyectadas a escala sobre la planta estimada de 7,5 × 5,5 × 2,7 m, con las cotas de montaje reales. Sirven para decidir disposición, densidad y proporciones; no para juzgar el tono exacto de un material.</p>
-    <p><b>El tono de roble y la tipografía del corpóreo están por confirmar</b> contra el manual de retail de The Mountain Studio. La web de la marca sigue bloqueada por la política de red de esta sesión, así que ese contraste hay que hacerlo con material que nos pasen ellos o con fotografías de sus tiendas.</p>
-    <p><b>Pendiente de tu decisión:</b> el tabique en blanco o en roble, y si la silla de telesilla se queda como pieza narrativa (en los dibujos está).</p>
+    <p>Si prefieres que lo genere yo, el camino corto es conectar el MCP de Nano Banana que ya está documentado en tu repo (<span class="codigo" style="letter-spacing:.06em">skills/banana</span>) con una clave de Gemini. Con eso puedo generar y refinar los renders desde la propia sesión, partiendo de estas mismas cotas.</p>
+  </div>
+</section>
+
+<section id="nota">
+  <div class="rotulo"><span class="n">08</span><h2>Cómo leer estos dibujos</h2></div>
+  <div class="nota">
+    <p><b>Son proyecciones geométricas con tratamiento de render, no fotografías.</b> Están construidas a escala sobre la planta estimada de 7,5 × 5,5 × 2,7 m, con las cotas de montaje reales, luz de 3000 K y reflejo del suelo. Sirven para decidir disposición, densidad y proporciones; no para juzgar el tono exacto de un material.</p>
+    <p><b>El tono de roble y la tipografía del corpóreo siguen por confirmar</b> contra el manual de retail de The Mountain Studio. Su web sigue bloqueada por la política de red de esta sesión, así que ese contraste hay que hacerlo con material que nos pasen ellos o con fotografías de sus tiendas.</p>
+    <p><b>Pendiente de tu decisión:</b> el tabique en blanco (170 €) o en roble (+980 €).</p>
     <p>Dossier completo con diagnóstico, presupuesto y retorno: <a href="https://claude.ai/code/artifact/90343e68-5944-457a-bb08-2d504db420f3">Del refugio al estudio</a>.</p>
   </div>
 </section>
@@ -228,7 +284,7 @@
 <footer>
   <span>Snow Factory, S.L.U.</span>
   <span>Escenario B · 12.170 € sin IVA</span>
-  <span>Simulación a escala · septiembre 2026</span>
+  <span>Proyección a escala · septiembre 2026</span>
 </footer>
 
 </div>

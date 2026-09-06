@@ -25,4 +25,8 @@ Material existente reutilizado: 6.450 € de reposición evitados (cremallera, s
 - `showroom-tms-render.html` — vistas a escala, antes/después, alzados acotados y ficha de montaje (publicado como artifact).
 - `render.py` — genera las tres perspectivas y los dos alzados por proyección geométrica de la sala (7,5 × 5,5 × 2,7 m). Ejecutar: `python3 render.py`.
 
-Cotas de montaje: barra +1,60 · baldas Z2 +1,00 / +1,48 / +1,96 · baldas Z3 +0,56 / +0,90 · densidad 14 prendas/ml (≈130 expuestas) · lama de roble 20 × 40 mm con junta de 6 mm · zócalo 8 cm.
+Cotas de montaje: barra +1,60 · baldas Z2 +1,00 / +1,48 / +1,96 · baldas Z3 +0,56 / +0,90 (tramo de 1,90 m) · densidad 14 prendas/ml (≈132 expuestas) · lama de roble 20 × 40 mm con junta de 6 mm · zócalo 8 cm.
+
+La silla de telesilla se conserva y se sitúa bajo la ventana izquierda (1,35 × 0,42 m, asiento a +0,44). El traslado desplaza el tramo de baldas de Z3 al lado derecho: cuesta cuatro pilas de producto (≈20 prendas) y ahorra el banco de espera del escenario integral.
+
+Las perspectivas llevan tratamiento de render —veta por lama, luz volumétrica a 3000 K, sombras de contacto, reflejo del suelo, viñeta y grano— pero son proyección geométrica, no imagen fotográfica: esta sesión no tiene ningún generador de imagen conectado. El brief para obtener el render fotorrealista en un generador externo está en la sección 07 de la página.
