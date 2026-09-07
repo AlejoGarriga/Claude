@@ -1,100 +1,115 @@
-# Prompts para Nano Banana · Showroom The Mountain Studio (escenario B)
+# Prompts para Nano Banana · Showroom The Mountain Studio
 
-Escritos según las reglas del skill `skills/banana`: párrafo narrativo (nunca lista
-de keywords), sin palabras prohibidas (`photorealistic`, `8K`, `masterpiece`,
-`hyperrealistic`, `highly detailed`…), anclaje editorial en vez de adjetivos de
-calidad, y texto de rótulo por debajo de 25 caracteres con ubicación explícita.
+Versión 2 · operativa de showroom: doble barra de colgar, sin estanterías de muro.
 
-## Configuración previa
+## Por qué la versión 1 no daba la misma sala
+
+Los tres prompts describían la habitación con palabras distintas. Gemini no tiene
+memoria entre llamadas: cada variación de redacción le hace reconstruir otra sala.
+La corrección es estructural, no literaria:
+
+1. **Bloque fijo idéntico** en los tres prompts, copiado carácter a carácter.
+2. **Sólo cambia la última frase**, la de cámara.
+3. **Siempre con imagen de entrada**, nunca generación de cero: la vista 1 parte de
+   la imagen cálida ya aprobada; las vistas 2 y 3 parten del resultado de la vista 1.
+
+## Cambio de operativa respecto a la versión 1
+
+| | Antes | Ahora |
+|---|---|---|
+| Colgado | Una barra a +1,60 · 42 prendas | **Doble barra a +1,05 y +2,00 · ~140 prendas** |
+| Baldas de muro | 5 tramos con 18 pilas | **Una balda alta de cajas sobre la barra superior** |
+| Doblado | Repartido entre muros y mesa | **Sólo la mesa central** |
+| Muro de ventanas | Baldas + telesilla | **Telesilla y rótulo, nada más** |
+| Presupuesto | 12.170 € | **≈ 11.600 €** (−570 € de baldas de roble) |
+
+---
+
+## BLOQUE FIJO — idéntico en los tres, no tocar una coma
+
+```
+The same wholesale showroom throughout: a small room 7.5 by 5.5 metres with a 2.7
+metre suspended white acoustic ceiling and slim black track lighting. One single
+wall, on the long right side, is clad floor to ceiling in vertical natural oak slats
+20 by 40 mm with 6 mm shadow gaps; the other three walls are bare matte warm-white
+plaster with an 8 cm matte black skirting. That oak wall carries matte black steel
+slotted uprights every 1.1 m and two levels of black hanging rails, the upper rail
+at 2.0 m and the lower at 1.05 m, both filled with ski jackets and shells in black,
+sand and grey on identical black hangers, about fourteen garments per metre with air
+between them, and one narrow oak shelf above the upper rail holding plain storage
+boxes. On the far wall a horizontal band of three windows with raw linen roller
+blinds lowered halfway shows snow-covered mountains, and below the left window a
+detached two-seat ski lift chair with a curved steel hanger arm above its slatted
+back stands as a bench; the rest of that wall is empty plaster. On the pier to the
+right of the windows the wall text "THE MOUNTAIN STUDIO" appears once, in three
+stacked lines of matte black condensed sans-serif. In the centre of the room a 2.4
+by 0.9 m table of pale oak on a black steel frame carries a few low stacks of folded
+knitwear, and it is the only folded product in the room. Light grey oak laminate
+floor, one continuous material, no rug. Every artificial light source is warm 3000 K
+and leaves soft pools on the oak wall and the floor; the room is empty of people,
+calm and uncluttered.
+```
+
+## Prompt 1 · vista general
+
+Bloque fijo + esta frase:
+
+```
+Seen straight down the centre line of the room from the doorway, shot on a Canon EOS
+R5 with a 24 mm tilt-shift lens at f/5.6, eye level 1.55 m, one-point perspective,
+vertical lines kept straight, tack-sharp throughout. Architectural Digest interior
+feature.
+```
+
+**Entrada:** la imagen cálida ya aprobada (la de la pared de roble con las chaquetas).
+
+## Prompt 2 · muro de colección
+
+Bloque fijo + esta frase:
+
+```
+Seen at three quarters from the left corner of the room so the oak wall with its two
+levels of hanging rails fills most of the frame, shot on a Sony A7R V with a 28 mm
+lens at f/5.6, eye level 1.55 m, tack-sharp throughout. Architectural Digest interior
+feature.
+```
+
+**Entrada:** el resultado del prompt 1.
+
+## Prompt 3 · telesilla a contraluz
+
+Bloque fijo + esta frase:
+
+```
+Seen from in front of the oak wall looking back towards the windows, with the ski
+lift chair in the foreground rim-lit by the daylight behind it and the oak wall
+running out of frame on the right, shot on a Leica SL3 with a 35 mm lens at f/4, eye
+level 1.4 m. Architectural Digest interior feature.
+```
+
+**Entrada:** el resultado del prompt 1, no el del 2.
+
+---
+
+## Correcciones semánticas si algo se desvía
+
+Gemini no admite prompt negativo. Añadir al final del bloque fijo:
+
+| Sale… | Añadir |
+|---|---|
+| Madera en más de un muro | `only the right-hand long wall is oak, every other wall is flat warm-white plaster` |
+| Rótulo repetido | `the wordmark appears exactly once in the whole room` |
+| Estanterías de tienda | `no wall shelving apart from the single box shelf above the upper rail` |
+| Percha reventada | `the rails are half full, with a hand's width between garments` |
+| Luz fría | `no cool white ceiling panels, every source is warm 3000 K` |
+| Sala demasiado grande | `a compact room, the far wall is only 7.5 m away` |
+| Banco de parque | `a detached ski lift chair with its curved steel hanger arm, not a park bench` |
+
+## Configuración
 
 | Ajuste | Valor |
 |---|---|
-| `set_model` | `gemini-3.1-flash-image-preview` (Nano Banana 2) |
-| `set_aspect_ratio` | `16:9` para las tres vistas |
-| Imágenes por llamada | 1 — Gemini no acepta `n`, `seed` ni `negativePrompt` |
-
-Para que las tres vistas parezcan la misma sala, encadénalas con `gemini_chat`
-(«same room as the previous image, now seen from…») en lugar de tres
-`gemini_generate_image` independientes.
-
-**Atajo recomendado:** pasar `ref-vistaA.png`, `ref-vistaB.png` y `ref-vistaC.png`
-a `gemini_edit_image` con el prompt correspondiente y la instrucción
-«keep the exact layout, proportions and camera angle of this drawing».
-Así la foto sale de esta sala, no de una sala genérica.
-
----
-
-## 1 · Vista general desde el acceso
-
-A compact 41 m2 wholesale showroom for a Scandinavian ski and mountain apparel
-label, seen straight down its centre line from the doorway. The right-hand wall is
-clad floor to ceiling in vertical natural oak slats, 20 mm thick with 6 mm shadow
-gaps, carrying matte black steel slotted uprights, a single hanging rail at 1.6 m
-with black, sand and grey technical jackets spaced a hand's width apart, and three
-oak shelves of neatly folded knitwear. The opposite wall is bare matte warm-white
-plaster with one large black-and-white alpine photograph. Ahead, a horizontal band
-of three windows with raw linen roller blinds lowered halfway shows snow-covered
-peaks; below the left window sits a salvaged steel chairlift bench with a slatted
-seat, and to the right of the windows the wall text "THE MOUNTAIN STUDIO" is set in
-three stacked lines of matte black condensed sans-serif. In the centre a 2.4 by
-0.9 m table of pale oak on a black steel frame holds four low stacks of folded
-garments. Light grey oak laminate floor, 8 cm matte black skirting, white suspended
-acoustic ceiling with black track spots. Warm 3000 K accent light pools on the oak
-wall and floor while cool daylight enters from the windows; the room is empty of
-people, calm and uncluttered. Shot on a Canon EOS R5 with a 24 mm tilt-shift lens at
-f/5.6, eye level 1.55 m, one-point perspective, vertical lines kept straight,
-tack-sharp throughout. Architectural Digest interior feature.
-
-## 2 · Muro de colección en roble
-
-The oak feature wall of a small Scandinavian ski apparel showroom, seen at three
-quarters from the left corner of the room. Five and a half metres of vertical
-natural oak slats, 20 mm thick with 6 mm shadow gaps, run floor to ceiling, warm
-honey grain catching the light. Six matte black steel slotted uprights divide the
-wall every 1.1 m; on the left half a single black rail at 1.6 m carries about thirty
-technical ski jackets in black, sand and grey on matching black hangers, evenly
-spaced with air between them; on the right half three oak shelves at 1.0, 1.5 and
-2.0 m hold low stacks of folded merino knitwear. Along the top of the wall the text
-"THE MOUNTAIN STUDIO" runs in small matte black condensed sans-serif letters. A
-black track of narrow-beam spots grazes the wall from above, laying soft warm 3000 K
-pools over the slats and spilling onto a light grey oak laminate floor that returns
-a faint reflection. In the foreground the corner of a pale oak and black steel
-presentation table crosses the frame with two folded garments on it. Matte
-warm-white walls elsewhere, 8 cm black skirting, white acoustic ceiling. The room is
-empty of people, quiet and precise. Shot on a Sony A7R V with a 28 mm lens at f/5.6,
-eye level 1.55 m, tack-sharp throughout. Architectural Digest interior feature.
-
-## 3 · La telesilla a contraluz
-
-A salvaged two-seat steel chairlift bench, weathered dark grey with a slatted back
-and a vertical hanger arm, standing against the window wall of a small Scandinavian
-ski apparel showroom as a seat for visiting buyers. Behind it a horizontal band of
-three windows with raw linen roller blinds lowered halfway lets a cool wash of
-mountain daylight into the room, snow-covered peaks visible through the glass. To
-the right of the windows a run of two oak shelves on matte black steel uprights
-carries folded technical knitwear in sand and grey, and further right the wall text
-"THE MOUNTAIN STUDIO" is set in three stacked lines of matte black condensed
-sans-serif on bare warm-white plaster. In the foreground the corner of a pale oak
-and black steel table enters the frame, slightly out of focus. Light grey oak
-laminate floor, 8 cm black skirting, white suspended acoustic ceiling with black
-track spots adding warm 3000 K light that balances the cool daylight from behind.
-The bench is rim-lit by the windows, its steel frame reading as a dark silhouette
-against the bright blinds. The room is empty of people, calm and uncluttered. Shot
-on a Leica SL3 with a 35 mm lens at f/4, eye level 1.4 m, tack-sharp on the
-chairlift bench. Architectural Digest interior feature.
-
----
-
-## Ajustes finos por si la primera tirada falla
-
-| Si sale… | Añade al prompt |
-|---|---|
-| Demasiada madera, tipo cabaña | «only one wall is oak, the other three walls are bare matte warm-white plaster» |
-| Rack demasiado lleno | «only twelve to fifteen garments per linear metre, generous empty space between them» |
-| Luz de oficina fría | «no cool white ceiling light, every artificial source is warm 3000 K» |
-| Suelo con brillo de espejo | «matte laminate floor with a faint diffuse reflection, not glossy» |
-| Rótulo mal escrito | Repetir con `gemini_edit_image` y sólo «replace the wall text with THE MOUNTAIN STUDIO in three stacked lines» |
-| Gente en la escena | «the showroom is closed and deserted, no people, no mannequins» |
-
-Nota: Gemini no tiene parámetro de prompt negativo. Lo de arriba es reformulación
-semántica, que es como el propio skill indica resolverlo.
+| `set_model` | `gemini-3.1-flash-image-preview` |
+| `set_aspect_ratio` | `16:9` |
+| Entrada | `gemini_edit_image` siempre, nunca `gemini_generate_image` |
+| Instrucción de anclaje | Añadir al final: `keep the same room, materials and light as the input image` |
