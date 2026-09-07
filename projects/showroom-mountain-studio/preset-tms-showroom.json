@@ -1,0 +1,11 @@
+{
+  "name": "tms-showroom",
+  "description": "Showroom The Mountain Studio, Esplugues - escenario B",
+  "colors": ["#F2F0EB", "#C9A469", "#1E2022", "#C6BEAF"],
+  "style": "calm Scandinavian retail interior photography, one wall of natural oak slats, matte black steel fixtures, sparse merchandising, Architectural Digest interior feature",
+  "typography": "matte black condensed sans-serif wordmark, three stacked lines",
+  "lighting": "warm 3000 K narrow-beam accent light pooling on wall and floor, cool daylight from a window band with raw linen blinds",
+  "mood": "quiet, precise, premium, empty of people",
+  "default_ratio": "16:9",
+  "default_resolution": "2K"
+}
